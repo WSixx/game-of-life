@@ -5,6 +5,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/**
+ * 2d -> 1d = (y * width + x)
+ */
+
 typedef struct {
     uint8_t* cells;
     size_t width;
