@@ -1,12 +1,14 @@
 cmake_minimum_required(VERSION 4.3.0)
-project(my-rogue-like-c C)
+project(game-of-life C)
 
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(board src/board.c
+add_executable(game src/main.c
+    src/board.c
     include/board.h)
-target_include_directories(board PRIVATE include)
-target_compile_options(board PRIVATE -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined) 
-target_link_options(board PRIVATE -fsanitize=address,undefined)
+target_include_directories(game PRIVATE include)
+target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined) 
+target_link_options(game PRIVATE -fsanitize=address,undefined)
