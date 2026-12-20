@@ -25,13 +25,20 @@ bool create_board(Board* board, size_t width, size_t height) {
         return false;
     }
 
+    board->cells = nullptr;
+    board->width = 0;
+    board->height = 0;
+
     size_t result = 0;
 
     if (ckd_mul(&result, width, height)) {
         return false;  // overflow
     }
+    if (result == 0) {
+        return false;
+    }
 
-    board->cells = calloc((size_t)result, sizeof(*board->cells));
+    board->cells = calloc(result, sizeof(*board->cells));
     if (board->cells == nullptr) {
         return false;
     }
