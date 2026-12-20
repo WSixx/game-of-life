@@ -66,7 +66,7 @@ bool read_board(const Board* board, size_t x, size_t y, uint8_t* out) {
     size_t board_w = board->width;
     size_t board_h = board->height;
 
-    if (x > board_w || y > board_h) {
+    if (x >= board_w || y >= board_h) {
         return false;
     }
 
@@ -83,6 +83,4 @@ void destroy_board(Board* board) {
     board->cells = nullptr;
     board->height = 0;
     board->width = 0;
-    free(board);
-    board = nullptr;
 }
