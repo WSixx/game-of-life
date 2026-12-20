@@ -4,8 +4,6 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-int main(void) { return EXIT_SUCCESS; }
-
 /**
  * @brief
  * stdckdint -> retorna true se houve overflow -> recomendado
@@ -33,10 +31,12 @@ bool create_board(Board* board, size_t width, size_t height) {
         return false;  // overflow
     }
 
-    calloc((size_t)result, sizeof(*board->cells));
+    board->cells = calloc((size_t)result, sizeof(*board->cells));
     if (board->cells == nullptr) {
         return false;
     }
+    board->width = width;
+    board->height = height;
 
     return true;
 }
@@ -49,7 +49,7 @@ bool write_board(Board* board, size_t x, size_t y, uint8_t state) {
     size_t board_w = board->width;
     size_t board_h = board->height;
 
-    if (x > board_w || y > board_h) {
+    if (x >= board_w || y >= board_h) {
         return false;
     }
 
@@ -76,6 +76,9 @@ bool read_board(const Board* board, size_t x, size_t y, uint8_t* out) {
 }
 
 void destroy_board(Board* board) {
+    if (board == nullptr) {
+        return;
+    }
     free(board->cells);
     board->cells = nullptr;
     board->height = 0;
