@@ -8,7 +8,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(game src/main.c
     src/board.c
-    include/board.h)
+    include/board.h
+    include/simulation.h)
 target_include_directories(game PRIVATE include)
 target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined) 
 target_link_options(game PRIVATE -fsanitize=address,undefined)
