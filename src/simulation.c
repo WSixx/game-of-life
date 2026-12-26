@@ -15,6 +15,7 @@ static constexpr uint8_t MOORE_NEIGHBORS[8][2] = {
  * @brief
  * evitar wrap-around -> (x + width - 1) % width
  * 0 = anterior, 1 = mesmo, 2 = próximo
+ *
  * out_cell -> 0 morto <> 1 -> vivo
  **/
 static size_t count_moore_neighbors(const Board* board, size_t x, size_t y) {
@@ -61,7 +62,48 @@ bool simulation_init(Simulation* simulation, size_t width, size_t height) {
     return true;
 }
 
-bool simulation_advance(Simulation* simulation) { return true; }
+/**
+ * @brief celula viva sobrevive com 2 ou 3 vizinhos; celula morta nasce com exatamente 3;
+ * nos demais casos fica 0
+ *
+ */
+bool simulation_advance(Simulation* simulation) {
+    if (simulation == nullptr) {
+        return false;
+    }
+
+    if (simulation->board.width == 0 || simulation->board.height == 0) {
+        return false;
+    }
+
+    for (size_t y = 0; y < simulation->board.height; y++) {
+        for (size_t x = 0; x < simulation->board.width; x++) {
+            size_t count = count_moore_neighbors(&simulation->board, x, y);
+            uint8_t out_cell_local = 0;
+            if (!read_board(&simulation->board, x, y, &out_cell_local)) {
+                return false;
+            }
+
+            uint8_t write_cell = 0;
+            if (out_cell_local == 0 && count == 3) {
+                write_cell = 1;  // nasce
+            } else if (out_cell_local != 0 && (count == 2 || count == 3)) {
+                write_cell = 1;  // sobrevive
+            } else {
+                write_cell = 0;  // morre
+            }
+            if (!write_board(&simulation->board_next, x, y, write_cell)) {
+                return false;
+            }
+        }
+    }
+    Board temp = simulation->board;
+    simulation->board = simulation->board_next;
+    simulation->board_next = temp;
+    simulation->gen_count++;
+
+    return true;
+}
 
 void simulation_destroy(Simulation* simulation) {
     if (simulation == nullptr) {
