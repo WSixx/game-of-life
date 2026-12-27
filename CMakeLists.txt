@@ -13,7 +13,9 @@ add_executable(game src/main.c
     src/simulation.c
     include/log.h
     include/render.h
-    src/render.c)
+    src/render.c
+    include/patterns.h
+    src/patterns.c)
 target_include_directories(game PRIVATE include)
 target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined) 
 target_link_options(game PRIVATE -fsanitize=address,undefined)
