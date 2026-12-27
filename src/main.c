@@ -3,37 +3,39 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "board.h"
+#include "simulation.h"
 
 int main(void) {
-    Board board;
+    Simulation simulation;
 
-    size_t width = 200;
-    size_t height = 100;
+    size_t width = 5;
+    size_t height = 5;
 
-    size_t x = 50;
-    size_t y = 30;
-
-    if (!create_board(&board, width, height)) {
-        printf("Erro ao criar board");
-        destroy_board(&board);
+    if (!simulation_init(&simulation, width, height)) {
         return EXIT_FAILURE;
     }
-    if (!write_board(&board, x, y, 1)) {
+
+    if (!write_board(&simulation.board, 1, 2, 1)) {
         printf("Erro ao escrever no board");
-        destroy_board(&board);
+        simulation_destroy(&simulation);
+        return EXIT_FAILURE;
+    }
+    if (!write_board(&simulation.board, 2, 2, 1)) {
+        printf("Erro ao escrever no board");
+        simulation_destroy(&simulation);
+        return EXIT_FAILURE;
+    }
+    if (!write_board(&simulation.board, 3, 2, 1)) {
+        printf("Erro ao escrever no board");
+        simulation_destroy(&simulation);
         return EXIT_FAILURE;
     }
 
-    uint8_t out_cell;
-
-    if (!read_board(&board, x, y, &out_cell)) {
-        printf("Erro ao ler no board");
-        destroy_board(&board);
+    if (!simulation_advance(&simulation)) {
+        simulation_destroy(&simulation);
         return EXIT_FAILURE;
     }
 
-    destroy_board(&board);
-
+    simulation_destroy(&simulation);
     return EXIT_SUCCESS;
 }

@@ -32,12 +32,12 @@ static size_t count_moore_neighbors(const Board* board, size_t x, size_t y) {
         size_t ny = (y + board->height + MOORE_NEIGHBORS[i][1] - 1) % board->height;
         uint8_t out_cell = 0;
         if (!read_board(board, nx, ny, &out_cell)) {
-            LOG("Falha ler board na contagem de moore");
+            LOG("Falha ler board na contagem de moore nx:%zu ny:%zu", nx, ny);
             return count;
         }
         if (out_cell == 1) {
             count++;
-            LOG("Inc count: %zu", count);
+            LOG("Inc count: %zu | nx:%zu ny:%zu", count, nx, ny);
         }
     }
 
@@ -106,7 +106,7 @@ bool simulation_advance(Simulation* simulation) {
             if (!write_board(&simulation->board_next, x, y, write_cell)) {
                 return false;
             }
-            LOG("Celula escrita: %d", write_cell);
+            LOG("Celula escrita: %d | x:%zu y:%zu", write_cell, x, y);
         }
     }
     Board temp = simulation->board;
