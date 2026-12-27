@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "board.h"
+#include "log.h"
 
 static constexpr uint8_t MOORE_NEIGHBORS[8][2] = {
     {0, 0}, {1, 0}, {2, 0},  // Linha de cima: (-1,-1), (0,-1), (+1,-1)
@@ -20,6 +21,7 @@ static constexpr uint8_t MOORE_NEIGHBORS[8][2] = {
  **/
 static size_t count_moore_neighbors(const Board* board, size_t x, size_t y) {
     if (board == nullptr || board->width == 0 || board->height == 0) {
+        LOG("Falha ao iniciar contagem de moore");
         return 0;
     }
 
@@ -30,18 +32,22 @@ static size_t count_moore_neighbors(const Board* board, size_t x, size_t y) {
         size_t ny = (y + board->height + MOORE_NEIGHBORS[i][1] - 1) % board->height;
         uint8_t out_cell = 0;
         if (!read_board(board, nx, ny, &out_cell)) {
+            LOG("Falha ler board na contagem de moore");
             return count;
         }
         if (out_cell == 1) {
             count++;
+            LOG("Inc count: %zu", count);
         }
     }
 
+    LOG("Count: %zu", count);
     return count;
 }
 
 bool simulation_init(Simulation* simulation, size_t width, size_t height) {
     if (simulation == nullptr) {
+        LOG("Falha ao iniciar simulation");
         return false;
     }
 
@@ -53,9 +59,12 @@ bool simulation_init(Simulation* simulation, size_t width, size_t height) {
     simulation->gen_count = 0;
 
     if (!create_board(&simulation->board, width, height)) {
+        LOG("Falha ao create_board simulation");
+
         return false;
     }
     if (!create_board(&simulation->board_next, width, height)) {
+        LOG("Falha ao create_board next simulation");
         destroy_board(&simulation->board);
         return false;
     }
@@ -69,10 +78,12 @@ bool simulation_init(Simulation* simulation, size_t width, size_t height) {
  */
 bool simulation_advance(Simulation* simulation) {
     if (simulation == nullptr) {
+        LOG("Falha ao iniciar simulation_advance");
         return false;
     }
 
     if (simulation->board.width == 0 || simulation->board.height == 0) {
+        LOG("simulation_advance: tamanhos invalidos");
         return false;
     }
 
@@ -95,6 +106,7 @@ bool simulation_advance(Simulation* simulation) {
             if (!write_board(&simulation->board_next, x, y, write_cell)) {
                 return false;
             }
+            LOG("Celula escrita: %d", write_cell);
         }
     }
     Board temp = simulation->board;
@@ -102,6 +114,7 @@ bool simulation_advance(Simulation* simulation) {
     simulation->board_next = temp;
     simulation->gen_count++;
 
+    LOG("Gen count: %zu", simulation->gen_count);
     return true;
 }
 
