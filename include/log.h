@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-#define DEBUG_ENABLED true  // 1 = liga, 0 = desliga
+#define DEBUG_ENABLED false  // 1 = liga, 0 = desliga
 
 #define LOG(fmt, ...)                                             \
     do {                                                          \
