@@ -37,7 +37,7 @@ bool render_board(const Board* board, size_t gen_count) {
     }
 
     // Reposiciona
-    printf("\x1b[Hgen count: %zu\n", gen_count);
+    if (printf("\x1b[Hgen count: %zu\n", gen_count) < 0) return false;
 
     for (size_t y = 0; y < board->height; y++) {
         for (size_t x = 0; x < board->width; x++) {
@@ -46,9 +46,9 @@ bool render_board(const Board* board, size_t gen_count) {
                 return false;
             }
             if (out_cell_local == 0) {
-                printf(".  ");
+                if (printf(".  ") < 0) return false;
             } else {
-                printf("#  ");
+                if (printf("#  ") < 0) return false;
             }
         }
         if (printf("\n") < 0) {
