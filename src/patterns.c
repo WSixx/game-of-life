@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 #include "board.h"
 
@@ -56,5 +57,27 @@ bool set_pattern(Board* board, Pattern pattern, size_t origin_x, size_t origin_y
         }
     }
 
+    return true;
+}
+
+bool fill_random_cells(Board* board, uint8_t density) {
+    if (board == nullptr) {
+        return false;
+    }
+    if (density > 100) {
+        return false;
+    }
+    if (board->width == 0 || board->height == 0) {
+        return false;
+    }
+
+    for (size_t y = 0; y < board->height; y++) {
+        for (size_t x = 0; x < board->width; x++) {
+            uint8_t state = (uint8_t)((rand() % 100) + 1);
+            if (!write_board(board, x, y, (state <= density) ? 1 : 0)) {
+                return false;
+            }
+        }
+    }
     return true;
 }

@@ -22,14 +22,18 @@ int main(void) {
 
     Simulation simulation;
 
-    size_t width = 15;
-    size_t height = 15;
+    size_t width = 40;
+    size_t height = 20;
 
     if (!simulation_init(&simulation, width, height)) {
         return EXIT_FAILURE;
     }
 
-    if (!set_pattern(&simulation.board, PATTERN_GLIDER, 0, 0)) {
+    /* if (!set_pattern(&simulation.board, PATTERN_GLIDER, 0, 0)) {
+        simulation_destroy(&simulation);
+        return EXIT_FAILURE;
+    } */
+    if (!fill_random_cells(&simulation.board, 45)) {  // 45 % density
         simulation_destroy(&simulation);
         return EXIT_FAILURE;
     }
