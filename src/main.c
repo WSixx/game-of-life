@@ -22,8 +22,8 @@ int main(void) {
 
     Simulation simulation;
 
-    size_t width = 40;
-    size_t height = 20;
+    size_t width = 45;
+    size_t height = 35;
 
     if (!simulation_init(&simulation, width, height)) {
         return EXIT_FAILURE;
@@ -33,7 +33,7 @@ int main(void) {
         simulation_destroy(&simulation);
         return EXIT_FAILURE;
     } */
-    if (!fill_random_cells(&simulation.board, 45)) {  // 45 % density
+    if (!fill_random_cells(&simulation.board, 35)) {  // 35 % density
         simulation_destroy(&simulation);
         return EXIT_FAILURE;
     }
